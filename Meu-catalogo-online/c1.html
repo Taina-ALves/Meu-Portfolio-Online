@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Convites</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* Animação de fade-in genérica */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Atrasos diferentes para criar efeito em cascata */
+        .delay-1 {
+            animation-delay: 0.3s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.6s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.9s;
+        }
+
+        /* Estilo do botão voltar */
+        #btn-back {
+            background-color: #000000;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+        #btn-back:hover {
+            background-color: #333333;
+        }
+
+        /* Estilo do botão de imagem */
+        .image-button {
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+        }
+        .image-button:hover img {
+            transform: scale(1.05);
+            transition: transform 0.3s ease;
+        }
+
+        /* Seção de visualização de imagem ampliada */
+        #image-display-section {
+            display: none;
+            background-color: #000000;
+            border: 2px solid #ffffff;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px auto;
+            text-align: center;
+            max-width: fit-content;
+            width: fit-content;
+        }
+
+        #image-display-section.show {
+            display: block;
+        }
+
+        #enlarged-image {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            margin: 20px 0;
+            border-radius: 0 !important;
+            width: auto !important;
+            height: auto !important;
+            display: block;
+        }
+
+        .close-display-btn {
+            background-color: #ff0000;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        .close-display-btn:hover {
+            background-color: #cc0000;
+        }
+
+        /* Responsivo para mobile */
+        @media (max-width: 768px) {
+            #btn-back {
+                padding: 8px 15px;
+                font-size: 14px;
+                margin-top: 15px;
+            }
+
+            #image-display-section {
+                padding: 15px;
+                margin: 15px auto;
+                border-radius: 8px;
+            }
+
+            #enlarged-image {
+                max-width: 95vw;
+                max-height: 80vh;
+                margin: 15px 0;
+            }
+
+            .close-display-btn {
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #btn-back {
+                padding: 6px 12px;
+                font-size: 12px;
+                margin-top: 10px;
+            }
+
+            #image-display-section {
+                padding: 10px;
+                margin: 10px auto;
+                border-radius: 5px;
+            }
+
+            #enlarged-image {
+                max-width: 98vw;
+                max-height: 70vh;
+                margin: 10px 0;
+            }
+
+            .close-display-btn {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="fade-on-load">Convites</header>
+
+    <nav class="fade-on-load">
+        <ul>
+            <li><a href="index.html#sobre">Apresentação</a></li>
+            <li><a href="index.html#contato">Social</a></li>
+            <li><a href="index.html#galeria">Projetos</a></li>
+        </ul>
+    </nav>
+
+    <!-- Seção para exibir imagem ampliada -->
+    <section id="image-display-section">
+        <h2>Imagem Ampliada</h2>
+        <img id="enlarged-image" src="" alt="Imagem ampliada">
+        <br>
+        <button class="close-display-btn" onclick="closeImageDisplay()">Fechar</button>
+    </section>
+
+    <!-- Criamos as sessões para cada parte do conteúdo -->
+    <section class="section-sobre fade-on-load">
+        <h1>Convites interativos/simples</h1>
+        <p>
+            Um convite interativo é uma peça de design, que cria uma experiência mais envolvente para que recebe. Ele pode incluir recursos como confirmação de presença, links de localização, QR Code ou pequenos efeitos, unindo criatividade e funcionalidade
+        <br/>
+       </p>
+        <div class="galeria-convites">
+            <figure class="fade-on-load">
+                <button class="image-button" onclick="openModal(this.querySelector('img').src)">
+                    <img src="img/convite_simples.jpeg" alt="Convite 1">
+                </button>
+                <figcaption>Convite Simples</figcaption>
+            </figure>
+            <figure class="fade-on-load">
+                <button class="image-button" onclick="openModal(this.querySelector('img').src)">
+                    <img src="img/convite_simples2.jpeg" alt="Convite 2">
+                </button>
+                <figcaption>Convite Simples</figcaption>
+            </figure>
+            <figure class="fade-on-load">
+                <button class="image-button" onclick="openModal(this.querySelector('img').src)">
+                    <img src="img/convite_interativo.jpeg" alt="Convite 3">
+                </button>
+                <figcaption>Convite Interativo</figcaption>
+            </figure>
+            <figure class="fade-on-load">
+                <button class="image-button" onclick="openModal(this.querySelector('img').src)">
+                    <img src="img/convite_interativo2.jpeg" alt="Convite 4">
+                </button>
+                <figcaption>Convite Interativo</figcaption>
+            </figure>
+            <figure class="fade-on-load">
+                <button class="image-button" onclick="openModal(this.querySelector('img').src)">
+                    <img src="img/convite_interativo3.jpeg" alt="Convite 5">
+                </button>
+                <figcaption>Convite Interativo</figcaption>
+            </figure>
+            <figure class="fade-on-load">
+                <button class="image-button" onclick="openModal(this.querySelector('img').src)">
+                    <img src="img/convite_interativo4.jpeg" alt="Convite 6">
+                </button>
+                <figcaption>Convite Interativo</figcaption>
+            </figure>
+            <figure class="fade-on-load">
+                <button class="image-button" onclick="openModal(this.querySelector('img').src)">
+                    <img src="img/convite_interativo5.jpeg" alt="Convite 7">
+                </button>
+                <figcaption>Convite Interativo</figcaption>
+            </figure>
+        </div>
+    </section>
+
+
+    <button id="btn-back" type="button" onclick="window.location.href='index.html'" style="margin-top:20px;" class="fade-on-load">Voltar ao Início</button>
+
+    <footer class="section-inicio fade-on-load">
+        <p>Protótipos - GitHub</p>
+        <p>Desenvolvido por: Gabriel Hoaska Lima de Queiroz © 2026</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const elementos = document.querySelectorAll(".fade-on-load");
+
+            elementos.forEach((el, i) => {
+                el.classList.add("fade-in");
+                el.classList.add(`delay-${(i % 3) + 1}`); // Repete delays 1, 2, 3
+            });
+        });
+
+        function openModal(imageSrc) {
+            const displaySection = document.getElementById("image-display-section");
+            const enlargedImage = document.getElementById("enlarged-image");
+            displaySection.classList.add("show");
+            enlargedImage.src = imageSrc;
+            // Rolar para a seção de imagem
+            displaySection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function closeImageDisplay() {
+            const displaySection = document.getElementById("image-display-section");
+            displaySection.classList.remove("show");
+        }
+    </script>
+</body>
+</html>

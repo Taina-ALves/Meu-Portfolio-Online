@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no">
+    <title>Meu Portfolio Online Taina</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Animação de fade-in genérica */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Atrasos diferentes para criar efeito em cascata */
+        .delay-1 {
+            animation-delay: 0.3s;
+        }
+        .delay-2 {
+            animation-delay: 0.6s;
+        }
+        .delay-3 {
+            animation-delay: 0.9s;
+        }
+
+        /* Botão Galeria */
+        .gallery-btn {
+            background-color: #ffffff;
+            border: none;
+            width: 250px;
+            height: 250px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 24px;
+            font-weight: bold;
+            color: #000000;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            outline: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(146, 146, 146, 0.1);
+            margin: 0 auto;
+        }
+
+        .gallery-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(146, 146, 146, 0.2);
+        }
+
+        .gallery-btn:focus {
+            outline: none;
+        }
+
+        .gallery-btn:active {
+            outline: none;
+        }
+
+        /* Override para seção galeria */
+        section#galeria {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            padding: 40px 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Responsivo para mobile */
+        @media (max-width: 768px) {
+            .gallery-btn {
+                width: 200px;
+                height: 200px;
+                font-size: 20px;
+            }
+
+            section#galeria {
+                gap: 20px;
+                padding: 20px 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-btn {
+                width: 150px;
+                height: 150px;
+                font-size: 18px;
+            }
+
+            section#galeria {
+                gap: 15px;
+                padding: 15px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="fade-on-load">Meu Portfólio Online</header>
+
+    <nav class="fade-on-load">
+        <ul>
+            <li><a href="#sobre"></a></li>
+            <li><a href="#contato">Social</a></li>
+            <li><a href="#galeria">Projetos</a></li>
+        </ul>
+    </nav>
+
+    <section id="sobre" class="section-sobre fade-on-load">
+        <h1>Portfólio Online Designer</h1>
+        <div class="sobre-biografia">
+            <img src="img/WhatsApp Image 2026-02-24 at 11.23.32.jpeg" alt="foto de perfil">
+        </div>
+    </section>
+
+    <!--Nova seção: Galeria-->
+    <section class="galeria fade-on-load" id="galeria">  
+        <button class="gallery-btn" onclick="window.location.href='c1.html'">
+            Convites
+        </button>
+        <button class="gallery-btn" onclick="window.location.href='outros.html'">
+            Outros
+        </button>
+    </section>
+
+    <!--separando sessões-->
+    <section id="contato" class="fade-on-load">
+        <h1>Contato</h1>
+    <p>
+        Número de telefone e whatsapp: +55 (61) 9 9339-6082
+    </p>
+        <!--<form>
+            <label>Email:</label>
+            <input type="email" class="from-contato" placeholder="exemplo@email.com" required>
+            <label>Nome Completo:</label>
+            <input type="text" class="from-contato" placeholder="Seu nome completo" required>
+            <textarea class="from-contato" rows="2" placeholder="Sua mensagem"></textarea>
+            <button type="submit">Enviar</button>
+        </form> -->
+        
+        <p>Você pode me encontrar Online no seguinte link:</p>
+        <ul>
+            <li><a href="https://www.instagram.com/tainalves._?igsh=ODM4ZTc0aXdscXgy">Instagram: @tainalves._</a></li>
+        </ul>
+    </section>
+
+    <footer class="section-inicio fade-on-load">
+        <p>GitPage - GitHub</p>
+        <p>Desenvolvido por: Gabriel Hoaska Lima de Queiroz © 2026</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const elementos = document.querySelectorAll('.fade-on-load');
+
+            elementos.forEach((el, i) => {
+                el.classList.add('fade-in');
+                el.classList.add(`delay-${(i % 3) + 1}`);
+            });
+        });
+    </script>
+</body>
+</html>
